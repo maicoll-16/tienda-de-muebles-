@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sofá Modular Rojo - Moblacasa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .red-accent {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+        }
+        
+        .red-hover:hover {
+            background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(220, 38, 38, 0.3);
+        }
+        
+        .scroll-smooth {
+            scroll-behavior: smooth;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: #10b981;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.error {
+            background: #ef4444;
+        }
+        
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #e5e7eb;
+            background: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .quantity-btn:hover {
+            background: #fef2f2;
+            border-color: #dc2626;
+        }
+        
+        .quantity-input {
+            width: 60px;
+            height: 40px;
+            border: 1px solid #e5e7eb;
+            text-align: center;
+            font-size: 16px;
+        }
+        
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #e5e7eb;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .color-option.selected {
+            border-color: #dc2626;
+            transform: scale(1.1);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="scroll-smooth bg-gray-50">
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle mr-2"></i>
+        <span id="notification-text"></span>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-red-600">MOBLACASA</a>
+                </div>
+                
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-red-600 font-medium transition-colors">Inicio</a>
+                    <a href="categorias.html" class="text-gray-700 hover:text-red-600 font-medium transition-colors">Productos</a>
+                    <a href="nosotros.html" class="text-gray-700 hover:text-red-600 font-medium transition-colors">Nosotros</a>
+                    <a href="contacto.html" class="text-gray-700 hover:text-red-600 font-medium transition-colors">Contacto</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <a href="carrito.html" class="relative">
+                        <button class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors">
+                            <i class="fas fa-shopping-cart mr-2"></i>
+                            <span id="cart-count">0</span>
+                        </button>
+                    </a>
+                    <button class="md:hidden text-gray-700">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <section class="bg-gray-100 py-4">
+        <div class="container mx-auto px-4">
+            <nav class="text-sm">
+                <a href="index.html" class="text-red-600 hover:text-red-700">Inicio</a>
+                <span class="mx-2 text-gray-400">/</span>
+                <a href="categorias.html" class="text-red-600 hover:text-red-700">Productos</a>
+                <span class="mx-2 text-gray-400">/</span>
+                <a href="categorias.html" class="text-red-600 hover:text-red-700">Salones</a>
+                <span class="mx-2 text-gray-400">/</span>
+                <span class="text-gray-600">Sofá Modular Rojo</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Product Details -->
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Product Images -->
+                <div>
+                    <div class="mb-4 rounded-xl overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5791d2ea-01ab-4c94-9b56-0fdd3c50fc28.png" alt="Sofá modular moderno en terciopelo rojo con diseño escandinavo, vista frontal mostrando los cojines y estructura" class="w-full h-96 object-cover" id="main-image" onerror="this.style.display='none'">
+                    </div>
+                    <div class="grid grid-cols-4 gap-4">
+                        <div class="cursor-pointer border-2 border-transparent hover:border-red-500 rounded-lg" onclick="changeImage('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5791d2ea-01ab-4c94-9b56-0fdd3c50fc28.png')">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5791d2ea-01ab-4c94-9b56-0fdd3c50fc28.png" alt="Vista frontal del sofá rojo" class="w-full h-20 object-cover rounded-lg" onerror="this.style.display='none'">
+                        </div>
+                        <div class="cursor-pointer border-2 border-transparent hover:border-red-500 rounded-lg" onclick="changeImage('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/28920356-d351-46fc-8c09-74ceffbeb22c.png')">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/28920356-d351-46fc-8c09-74ceffbeb22c.png" alt="Vista lateral del sofá mostrando los brazos y patas" class="w-full h-20 object-cover rounded-lg" onerror="this.style.display='none'">
+                        </div>
+                        <div class="cursor-pointer border-2 border-transparent hover:border-red-500 rounded-lg" onclick="changeImage('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/13440d13-2a56-435d-a6c5-ef6e5b85cdc7.png')">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/13440d13-2a56-435d-a6c5-ef6e5b85cdc7.png" alt="Detalle del tejido de terciopelo y costuras" class="w-full h-20 object-cover rounded-lg" onerror="this.style.display='none'">
+                        </div>
+                        <div class="cursor-pointer border-2 border-transparent hover:border-red-500 rounded-lg" onclick="changeImage('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/32f12445-ace0-46ed-9a08-3b76faa5d61e.png')">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/32f12445-ace0-46ed-9a08-3b76faa5d61e.png" alt="Sofá en contexto de sala de estar" class="w-full h-20 object-cover rounded-lg" onerror="this.style.display='none'">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Info -->
+                <div>
+                    <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Sofá Modular Rojo</h1>
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400 mr-4">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="text-gray-600">(42 reseñas)</span>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <span class="text-3xl font-bold text-red-600">€899</span>
+                        <span class="text-gray-400 line-through ml-2">€1,099</span>
+                        <span class="bg-red-600 text-white px-2 py-1 rounded ml-2 text-sm">18% OFF</span>
+                    </div>
+
+                    <p class="text-gray-600 mb-8">
+                        Sofá modular de diseño escandinavo fabricado con terciopelo de alta calidad. 
+                        Sistema modular que permite múltiples configuraciones. Estructura de madera 
+                        maciza y patas de roble natural. Incluye 4 cojines de relleno de plumas.
+                    </p>
+
+                    <!-- Color Selection -->
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-3">Color:</h3>
+                        <div class="flex space-x-4">
+                            <div class="color-option selected" style="background-color: #dc2626;" data-color="Rojo" onclick="selectColor(this)"></div>
+                            <div class="color-option" style="background-color: #1e40af;" data-color="Azul" onclick="selectColor(this)"></div>
+                            <div class="color-option" style="background-color: #166534;" data-color="Verde" onclick="selectColor(this)"></div>
+                            <div class="color-option" style="background-color: #4b5563;" data-color="Gris" onclick="selectColor(this)"></div>
+                        </div>
+                    </div>
+
+                    <!-- Configuration -->
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-3">Configuración:</h3>
+                        <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500 mb-3">
+                            <option>2 plazas + chaise longue</option>
+                            <option>3 plazas</option>
+                            <option>3 plazas + chaise longue</option>
+                            <option>Esquina completa</option>
+                        </select>
+                    </div>
+
+                    <!-- Quantity -->
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-3">Cantidad:</h3>
+                        <div class="flex items-center">
+                            <button class="quantity-btn rounded-l-lg" onclick="updateQuantity(-1)">-</button>
+                            <input type="number" id="quantity" class="quantity-input" value="1" min="1" max="10" onchange="validateQuantity()">
+                            <button class="quantity-btn rounded-r-lg" onclick="updateQuantity(1)">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 mb-8">
+                        <button class="red-accent text-white px-8 py-4 rounded-lg font-semibold flex-1 red-hover" onclick="addToCart()">
+                            <i class="fas fa-shopping-cart mr-2"></i>Añadir al Carrito
+                        </button>
+                        <button class="border-2 border-red-600 text-red-600 px-8 py-4 rounded-lg font-semibold flex-1 hover:bg-red-600 hover:text-white transition-colors" onclick="addToWishlist()">
+                            <i class="fas fa-heart mr-2"></i>Favoritos
+                        </button>
+                    </div>
+
+                    <!-- Features -->
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-truck text-red-600"></i>
+                            </div>
+                            <span class="text-sm">Envío gratis</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-shield-alt text-red-600"></i>
+                            </div>
+                            <span class="text-sm">5 años garantía</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-undo text-red-600"></i>
+                            </div>
+                            <span class="text-sm">30 días devolución</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-couch text-red-600"></i>
+                            </div>
+                            <span class="text-sm">Montaje incluido</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Tabs -->
+            <div class="mt-16">
+                <div class="border-b border-gray-200">
+                    <nav class="flex space-x-8">
+                        <button class="py-4 px-1 border-b-2 border-red-600 text-red-600 font-medium" onclick="showTab('description')">
+                            Descripción
+                        </button>
+                        <button class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-medium" onclick="showTab('specs')">
+                            Especificaciones
+                        </button>
+                        <button class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-medium" onclick="showTab('reviews')">
+                            Reseñas
+                        </button>
+                    </nav>
+                </div>
+
+                <div class="py-8">
+                    <!-- Description Tab -->
+                    <div id="description" class="tab-content active">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Detalles del Producto</h3>
+                        <p class="text-gray-600 mb-6">
+                            El sofá modular rojo de Moblacasa combina elegancia y funcionalidad. Fabricado con 
+                            terciopelo de primera calidad, ofrece una sensación de lujo y comodidad excepcional. 
+                            Su diseño modular te permite crear la configuración perfecta para tu espacio.
+                        </p>
+                        <ul class="list-disc list-inside text-gray-600 space-y-2">
+                            <li>Estructura de madera maciza de haya</li>
+                            <li>Tapicería en terciopelo 100% poliéster</li>
+                            <li>Relleno de espuma de alta densidad y plumas</li>
+                            <li>Patas de roble natural de 15cm de altura</li>
+                            <li>Sistema modular con conexiones ocultas</li>
+                            <li>Múltiples configuraciones posibles</li>
+                        </ul>
+                    </div>
+
+                    <!-- Specifications Tab -->
+                    <div id="specs" class="tab-content">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Especificaciones Técnicas</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-2">Dimensiones</h4>
+                                <ul class="space-y-1">
+                                    <li class="text-gray-600">Ancho: 220cm</li>
+                                    <li class="text-gray-600">Profundidad: 95cm</li>
+                                    <li class="text-gray-600">Altura: 85cm</li>
+                                    <li class="text-gray-600">Altura asiento: 45cm</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-2">Materiales</h4>
+                                <ul class="space-y-1">
+                                    <li class="text-gray-600">Estructura: Madera de haya</li>
+                                    <li class="text-gray-600">Tapicería: Terciopelo poliéster</li>
+                                    <li class="text-gray-600">Relleno: Espuma HR + plumas</li>
+                                    <li class="text-gray-600">Patas: Roble macizo</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reviews Tab -->
+                    <div id="reviews" class="tab-content">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-6">Opiniones de Clientes</h3>
+                        <div class="space-y-6">
+                            <div class="bg-gray-50 p-6 rounded-lg">
+                                <div class="flex items-center mb-3">
+                                    <div class="flex text-yellow-400 mr-4">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <span class="text-gray-600">María González</span>
+                                </div>
+                                <p class="text-gray-600">"El sofá es increíblemente cómodo y el color rojo es exactamente como en las fotos. La calidad del terciopelo es excelente."</p>
+                            </div>
+                            <div class="bg-gray-50 p-6 rounded-lg">
+                                <div class="flex items-center mb-3">
+                                    <div class="flex text-yellow-400 mr-4">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <span class="text-gray-600">Carlos Rodríguez</span>
+                                </div>
+                                <p class="text-gray-600">"El sistema modular es perfecto para nuestra sala. Pudimos crear exactamente la configuración que necesitábamos."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Simplified) -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4 text-center">
+            <h3 class="text-2xl font-bold text-red-500 mb-4">MOBLACASA</h3>
+            <p class="text-gray-400 mb-4">Creando hogares con estilo desde 1998</p>
+            <p class="text-gray-400">© 2024 Moblacasa. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize cart count
+        updateCartCount();
+
+        function changeImage(src) {
+            document.getElementById('main-image').src = src;
+        }
+
+        function selectColor(element) {
+            document.querySelectorAll('.color-option').forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+
+        function updateQuantity(change) {
+            const input = document.getElementById('quantity');
+            let value = parseInt(input.value) + change;
+            if (value >= 1 && value <= 10) {
+                input.value = value;
+            }
+        }
+
+        function validateQuantity() {
+            const input = document.getElementById('quantity');
+            let value = parseInt(input.value);
+            if (isNaN(value) || value < 1) input.value = 1;
+            if (value > 10) input.value = 10;
+        }
+
+        function showTab(tabId) {
+            // Update buttons
+            document.querySelectorAll('nav button').forEach(btn => {
+                btn.classList.remove('border-red-600', 'text-red-600');
+                btn.classList.add('border-transparent', 'text-gray-500');
+            });
+            event.target.classList.add('border-red-600', 'text-red-600');
+            event.target.classList.remove('border-transparent', 'text-gray-500');
+            
+            // Update content
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        function addToCart() {
+            const quantity = parseInt(document.getElementById('quantity').value);
+            const selectedColor = document.querySelector('.color-option.selected').getAttribute('data-color');
+            
+            // Get current cart from localStorage
+            let cart = JSON.parse(localStorage.getItem('moblacasa_cart')) || [];
+            
+            // Add item to cart
+            const item = {
+                id: 'sofa-modular-rojo',
+                name: 'Sofá Modular Rojo',
+                price: 899,
+                color: selectedColor,
+                quantity: quantity,
+                image: 'https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5791d2ea-01ab-4c94-9b56-0fdd3c50fc28.png'
+            };
+            
+            cart.push(item);
+            localStorage.setItem('moblacasa_cart', JSON.stringify(cart));
+            
+            showNotification('Producto añadido al carrito');
+            updateCartCount();
+        }
+
+        function addToWishlist() {
+            let wishlist = JSON.parse(localStorage.getItem('moblacasa_wishlist')) || [];
+            const product = {
+                id: 'sofa-modular-rojo',
+                name: 'Sofá Modular Rojo',
+                price: 899,
+                image: 'https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5791d2ea-01ab-4c94-9b56-0fdd3c50fc28.png'
+            };
+            
+            // Check if already in wishlist
+            if (!wishlist.find(item => item.id === product.id)) {
+                wishlist.push(product);
+                localStorage.setItem('moblacasa_wishlist', JSON.stringify(wishlist));
+                showNotification('Añadido a favoritos');
+            } else {
+                showNotification('Ya está en favoritos', 'error');
+            }
+        }
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('moblacasa_cart')) || [];
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').textContent = totalItems;
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const text = document.getElementById('notification-text');
+            
+            text.textContent = message;
+            notification.className = 'notification show';
+            if (type === 'error') {
+                notification.classList.add('error');
+            } else {
+                notification.classList.remove('error');
+            }
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Mobile menu toggle
+        document.querySelector('.md\\:hidden').addEventListener('click', function() {
+            alert('Menú móvil - En desarrollo');
+        });
+    </script>
+</body>
+</html>

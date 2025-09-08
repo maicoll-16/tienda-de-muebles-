@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moblacasa - Muebles de Calidad para tu Hogar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.9) 0%, rgba(185, 28, 28, 0.85) 50%, rgba(220, 38, 38, 0.9) 100%);
+        }
+        
+        .red-accent {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+        }
+        
+        .red-hover:hover {
+            background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(220, 38, 38, 0.3);
+        }
+        
+        .product-card {
+            transition: all 0.3s ease;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border-color: #dc2626;
+        }
+        
+        .category-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .category-btn:hover {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1b 100%);
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .testimonial-card {
+            background: linear-gradient(135deg, #fef2f2 0%, #fecaca 100%);
+            border-left: 4px solid #dc2626;
+        }
+        
+        .newsletter-input:focus {
+            outline: none;
+            border-color: #dc2626;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+        }
+        
+        .scroll-smooth {
+            scroll-behavior: smooth;
+        }
+        
+        .floating-btn {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .cart-notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: #dc2626;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .cart-notification.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="scroll-smooth bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-red-600">MOBLACASA</h1>
+                </div>
+                
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="text-gray-700 hover:text-red-600 font-medium transition-colors">Inicio</a>
+                    <a href="#productos" class="text-gray-700 hover:text-red-600 font-medium transition-colors">Productos</a>
+                    <a href="#categorias" class="text-gray-700 hover:text-red-600 font-medium transition-colors">Categorías</a>
+                    <a href="#nosotros" class="text-gray-700 hover:text-red-600 font-medium transition-colors">Nosotros</a>
+                    <a href="#contacto" class="text-gray-700 hover:text-red-600 font-medium transition-colors">Contacto</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="bg-red-600 text-white px-6 py-2 rounded-lg hover:bg-red-700 transition-colors hidden md:block" onclick="showCartNotification()">
+                        <i class="fas fa-shopping-cart mr-2"></i>Carrito
+                    </button>
+                    <button class="md:hidden text-gray-700">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Notification -->
+    <div class="cart-notification" id="cartNotification">
+        <i class="fas fa-check-circle mr-2"></i> Producto añadido al carrito
+    </div>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative h-screen flex items-center justify-center">
+        <div class="absolute inset-0">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/bab0c70b-2e22-416b-9d2d-d539898b4797.png" alt="Elegante sala de estar moderna con sofá rojo, mesa de centro de madera y decoración minimalista" class="w-full h-full object-cover" onerror="this.style.display='none'">
+            <div class="absolute inset-0 hero-gradient"></div>
+        </div>
+        
+        <div class="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
+            <h2 class="text-4xl md:text-6xl font-bold mb-6">Transforma tu Hogar con Estilo</h2>
+            <p class="text-xl md:text-2xl mb-8 opacity-90">Muebles de calidad excepcional diseñados para crear espacios únicos y acogedores</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-white text-red-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-100 transition-colors">
+                    Ver Colección
+                </button>
+                <button class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-red-600 transition-colors">
+                    Contactar Ahora
+                </button>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 floating-btn">
+            <a href="#productos" class="text-white text-2xl animate-bounce">
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section id="productos" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Productos Destacados</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Descubre nuestras piezas más exclusivas, diseñadas para elevar la elegancia de tu hogar</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product 1 -->
+                <div class="product-card bg-white rounded-xl p-6">
+                    <div class="mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5791d2ea-01ab-4c94-9b56-0fdd3c50fc28.png" alt="Sofá modular moderno en terciopelo rojo con diseño escandinavo y patas de madera" class="w-full h-64 object-cover rounded-lg" onerror="this.style.display='none'">
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Sofá Modular Rojo</h3>
+                    <p class="text-gray-600 mb-4">Diseño escandinavo con terciopelo de alta calidad</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-red-600">€899</span>
+                        <button class="red-accent text-white px-6 py-2 rounded-lg red-hover transition-all" onclick="addToCart('Sofá Modular Rojo', 899)">
+                            <i class="fas fa-cart-plus mr-2"></i>Comprar
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card bg-white rounded-xl p-6">
+                    <div class="mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/28920356-d351-46fc-8c09-74ceffbeb22c.png" alt="Mesa de comedor extensible de roble macizo con patas torneadas y acabado natural" class="w-full h-64 object-cover rounded-lg" onerror="this.style.display='none'">
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Mesa de Comedor Roble</h3>
+                    <p class="text-gray-600 mb-4">Madera maciza con diseño extensible práctico</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-red-600">€1,299</span>
+                        <button class="red-accent text-white px-6 py-2 rounded-lg red-hover transition-all" onclick="addToCart('Mesa de Comedor Roble', 1299)">
+                            <i class="fas fa-cart-plus mr-2"></i>Comprar
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card bg-white rounded-xl p-6">
+                    <div class="mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/13440d13-2a56-435d-a6c5-ef6e5b85cdc7.png" alt="Armario guardarropa moderno con puertas correderas espejadas y detalles en rojo wine" class="w-full h-64 object-cover rounded-lg" onerror="this.style.display='none'">
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Armario Espejado</h3>
+                    <p class="text-gray-600 mb-4">Diseño moderno con puertas correderas espejadas</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-red-600">€1,599</span>
+                        <button class="red-accent text-white px-6 py-2 rounded-lg red-hover transition-all" onclick="addToCart('Armario Espejado', 1599)">
+                            <i class="fas fa-cart-plus mr-2"></i>Comprar
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="border-2 border-red-600 text-red-600 px-8 py-3 rounded-lg font-semibold hover:bg-red-600 hover:text-white transition-colors">
+                    Ver Todos los Productos
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section id="categorias" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Nuestras Categorías</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Explora nuestras colecciones organizadas por estilos y funcionalidades</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="category-card bg-white rounded-xl p-6 text-center group cursor-pointer">
+                    <div class="w-20 h-20 red-accent rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-couch text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Salones</h3>
+                    <p class="text-gray-600">Sofás, mesas y complementos</p>
+                </div>
+                
+                <div class="category-card bg-white rounded-xl p-6 text-center group cursor-pointer">
+                    <div class="w-20 h-20 red-accent rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-bed text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Dormitorios</h3>
+                    <p class="text-gray-600">Camas y armarios elegantes</p>
+                </div>
+                
+                <div class="category-card bg-white rounded-xl p-6 text-center group cursor-pointer">
+                    <div class="w-20 h-20 red-accent rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-utensils text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Comedores</h3>
+                    <p class="text-gray-600">Mesas y sillas de diseño</p>
+                </div>
+                
+                <div class="category-card bg-white rounded-xl p-6 text-center group cursor-pointer">
+                    <div class="w-20 h-20 red-accent rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-chair text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Oficina</h3>
+                    <p class="text-gray-600">Mobiliario profesional</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us -->
+    <section id="nosotros" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/32f12445-ace0-46ed-9a08-3b76faa5d61e.png" alt="Taller de carpintería artesanal mostrando proceso de fabricación de muebles con herramientas tradicionales" class="w-full rounded-xl shadow-xl" onerror="this.style.display='none'">
+                </div>
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">Sobre Moblacasa</h2>
+                    <p class="text-gray-600 mb-6 text-lg">
+                        Desde 1998, Moblacasa ha sido sinónimo de calidad, diseño y artesanía en el mundo del mobiliario. 
+                        Nuestra pasión por crear espacios únicos nos ha convertido en referentes del sector.
+                    </p>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 red-accent rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-medal text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Calidad Garantizada</h4>
+                                <p class="text-gray-600">25 años de experiencia en fabricación</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 red-accent rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-truck text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Envío Gratuito</h4>
+                                <p class="text-gray-600">En pedidos superiores a €500</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 red-accent rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-shield-alt text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">5 Años de Garantía</h4>
+                                <p class="text-gray-600">En todos nuestros productos</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="red-accent text-white px-8 py-3 rounded-lg font-semibold red-hover">
+                        Conoce Nuestra Historia
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Opiniones de Clientes</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Lo que dicen quienes han confiado en nosotros</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="testimonial-card p-6 rounded-xl">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-red-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">María González</h4>
+                            <p class="text-red-600 text-sm">Cliente desde 2020</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">
+                        "El sofá rojo que compré transformó completamente mi salón. La calidad es excepcional y el servicio al cliente increíble."
+                    </p>
+                    <div class="flex mt-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card p-6 rounded-xl">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-red-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">Carlos Rodríguez</h4>
+                            <p class="text-red-600 text-sm">Cliente desde 2021</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">
+                        "La mesa de comedor de roble superó todas mis expectativas. El proceso de compra fue muy sencillo y la entrega puntual."
+                    </p>
+                    <div class="flex mt-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card p-6 rounded-xl">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-red-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">Ana Martínez</h4>
+                            <p class="text-red-600 text-sm">Cliente desde 2022</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">
+                        "El armario espejado es perfecto para mi dormitorio. La calidad de los materiales y el diseño moderno valen cada euro."
+                    </p>
+                    <div class="flex mt-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Contacta con Nosotros</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Estamos aquí para ayudarte a encontrar los muebles perfectos para tu hogar</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <form class="space-y-6" onsubmit="handleContactForm(event)">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-700 mb-2">Nombre</label>
+                                <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">Apellidos</label>
+                                <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Email</label>
+                            <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500" required>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Teléfono</label>
+                            <input type="tel" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Mensaje</label>
+                            <textarea rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500" required></textarea>
+                        </div>
+                        <button type="submit" class="red-accent text-white px-8 py-4 rounded-lg font-semibold w-full red-hover">
+                            Enviar Mensaje
+                        </button>
+                    </form>
+                </div>
+                
+                <div>
+                    <div class="bg-red-50 p-8 rounded-xl">
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-6">Información de Contacto</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 red-accent rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-map-marker-alt text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Dirección</h4>
+                                    <p class="text-gray-600">Calle del Mueble, 123<br>28001 Madrid</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 red-accent rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-phone text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Teléfono</h4>
+                                    <p class="text-gray-600">+34 91 123 45 67</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 red-accent rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-envelope text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Email</h4>
+                                    <p class="text-gray-600">info@moblacasa.es</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 red-accent rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-clock text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Horario</h4>
+                                    <p class="text-gray-600">Lunes a Viernes: 9:00-20:00<br>Sábados: 10:00-14:00</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <h4 class="font-semibold text-gray-800 mb-4">Síguenos</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center text-white hover:bg-red-700 transition-colors">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center text-white hover:bg-red-700 transition-colors">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center text-white hover:bg-red-700 transition-colors">
+                                    <i class="fab fa-pinterest"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-16 red-accent">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Suscríbete a Nuestro Newsletter</h2>
+            <p class="text-red-100 mb-8 max-w-2xl mx-auto">Recibe las últimas novedades, promociones exclusivas y consejos de decoración</p>
+            
+            <form class="max-w-md mx-auto flex" onsubmit="handleNewsletter(event)">
+                <input type="email" placeholder="Tu email" class="flex-1 px-4 py-3 rounded-l-lg focus:outline-none newsletter-input" required>
+                <button type="submit" class="bg-white text-red-600 px-6 py-3 rounded-r-lg font-semibold hover:bg-gray-100 transition-colors">
+                    Suscribir
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold text-red-500 mb-4">MOBLACASA</h3>
+                    <p class="text-gray-400 mb-4">Creando hogares con estilo desde 1998</p>
+                    <p class="text-gray-400">
+                        <i class="fas fa-star text-red-500 mr-2"></i>
+                        Calidad garantizada
+                    </p>
+                    <p class="text-gray-400">
+                        <i class="fas fa-truck text-red-500 mr-2"></i>
+                        Envío a toda España
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Enlaces Rápidos</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#inicio" class="text-gray-400 hover:text-red-400 transition-colors">Inicio</a></li>
+                        <li><a href="#productos" class="text-gray-400 hover:text-red-400 transition-colors">Productos</a></li>
+                        <li><a href="#categorias" class="text-gray-400 hover:text-red-400 transition-colors">Categorías</a></li>
+                        <li><a href="#nosotros" class="text-gray-400 hover:text-red-400 transition-colors">Sobre Nosotros</a></li>
+                        <li><a href="#contacto" class="text-gray-400 hover:text-red-400 transition-colors">Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Categorías</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-red-400 transition-colors">Salones</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-red-400 transition-colors">Dormitorios</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-red-400 transition-colors">Comedores</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-red-400 transition-colors">Oficina</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-red-400 transition-colors">Exterior</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contacto</h4>
+                    <p class="text-gray-400 mb-2">
+                        <i class="fas fa-map-marker-alt text-red-500 mr-2"></i>
+                        Calle del Mueble, 123, Madrid
+                    </p>
+                    <p class="text-gray-400 mb-2">
+                        <i class="fas fa-phone text-red-500 mr-2"></i>
+                        +34 91 123 45 67
+                    </p>
+                    <p class="text-gray-400 mb-4">
+                        <i class="fas fa-envelope text-red-500 mr-2"></i>
+                        info@moblacasa.es
+                    </p>
+                    <div class="flex space-x-3">
+                        <a href="#" class="w-8 h-8 bg-red-600 rounded-full flex items-center justify-center hover:bg-red-700 transition-colors">
+                            <i class="fab fa-facebook-f text-sm"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 bg-red-600 rounded-full flex items-center justify-center hover:bg-red-700 transition-colors">
+                            <i class="fab fa-instagram text-sm"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 bg-red-600 rounded-full flex items-center justify-center hover:bg-red-700 transition-colors">
+                            <i class="fab fa-pinterest text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-400">© 2024 Moblacasa. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Cart functionality
+        let cartItems = [];
+        
+        function addToCart(productName, price) {
+            cartItems.push({ name: productName, price: price });
+            showCartNotification();
+            updateCartCount();
+        }
+        
+        function showCartNotification() {
+            const notification = document.getElementById('cartNotification');
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        function updateCartCount() {
+            // This would update the cart count badge if we had one
+            console.log('Cart updated:', cartItems.length, 'items');
+        }
+        
+        // Form handling
+        function handleContactForm(event) {
+            event.preventDefault();
+            alert('¡Gracias por tu mensaje! Te contactaremos pronto.');
+            event.target.reset();
+        }
+        
+        function handleNewsletter(event) {
+            event.preventDefault();
+            alert('¡Gracias por suscribirte a nuestro newsletter!');
+            event.target.reset();
+        }
+        
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Mobile menu toggle (placeholder)
+        document.querySelector('.md\\:hidden').addEventListener('click', function() {
+            alert('Menú móvil - En desarrollo');
+        });
+    </script>
+</body>
+</html>
+

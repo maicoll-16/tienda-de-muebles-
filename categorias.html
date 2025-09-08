@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categorías - Moblacasa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .red-accent {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+        }
+        
+        .red-hover:hover {
+            background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(220, 38, 38, 0.3);
+        }
+        
+        .product-card {
+            transition: all 0.3s ease;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border-color: #dc2626;
+        }
+        
+        .category-filter {
+            transition: all 0.3s ease;
+        }
+        
+        .category-filter.active {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            color: white;
+        }
+        
+        .scroll-smooth {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="scroll-smooth bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-red-600">MOBLACASA</a>
+                </div>
+                
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-red-600 font-medium transition-colors">Inicio</a>
+                    <a href="categorias.html" class="text-red-600 font-medium">Productos</a>
+                    <a href="nosotros.html" class="text-gray-700 hover:text-red-600 font-medium transition-colors">Nosotros</a>
+                    <a href="contacto.html" class="text-gray-700 hover:text-red-600 font-medium transition-colors">Contacto</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <a href="carrito.html" class="bg-red-600 text-white px-6 py-2 rounded-lg hover:bg-red-700 transition-colors hidden md:block">
+                        <i class="fas fa-shopping-cart mr-2"></i>Carrito
+                    </a>
+                    <button class="md:hidden text-gray-700">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <section class="bg-gray-100 py-4">
+        <div class="container mx-auto px-4">
+            <nav class="text-sm">
+                <a href="index.html" class="text-red-600 hover:text-red-700">Inicio</a>
+                <span class="mx-2 text-gray-400">/</span>
+                <span class="text-gray-600">Productos</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-bold text-gray-800 mb-4">Nuestras Categorías</h1>
+                <p class="text-gray-600 max-w-2xl mx-auto">Explora nuestra amplia gama de muebles organizados por categorías</p>
+            </div>
+
+            <!-- Categories Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 mb-16">
+                <!-- Salones -->
+                <div class="group cursor-pointer" onclick="location.href='producto.html'">
+                    <div class="relative overflow-hidden rounded-xl mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5791d2ea-01ab-4c94-9b56-0fdd3c50fc28.png" alt="Sala de estar moderna con sofás elegantes y mesa de centro en tonos rojos y grises" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-300" onerror="this.style.display='none'">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 group-hover:bg-opacity-20 transition-all duration-300"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <h3 class="text-xl font-semibold text-white">Salones</h3>
+                            <p class="text-red-200">25 productos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dormitorios -->
+                <div class="group cursor-pointer" onclick="location.href='producto.html'">
+                    <div class="relative overflow-hidden rounded-xl mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/13440d13-2a56-435d-a6c5-ef6e5b85cdc7.png" alt="Dormitorio principal con cama king size, armarios empotrados y iluminación cálida" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-300" onerror="this.style.display='none'">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 group-hover:bg-opacity-20 transition-all duration-300"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <h3 class="text-xl font-semibold text-white">Dormitorios</h3>
+                            <p class="text-red-200">18 productos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comedores -->
+                <div class="group cursor-pointer" onclick="location.href='producto.html'">
+                    <div class="relative overflow-hidden rounded-xl mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/28920356-d351-46fc-8c09-74ceffbeb22c.png" alt="Comedor elegante con mesa extensible de roble y sillas tapizadas en rojo vino" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-300" onerror="this.style.display='none'">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 group-hover:bg-opacity-20 transition-all duration-300"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <h3 class="text-xl font-semibold text-white">Comedores</h3>
+                            <p class="text-red-200">15 productos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Oficina -->
+                <div class="group cursor-pointer" onclick="location.href='producto.html'">
+                    <div class="relative overflow-hidden rounded-xl mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/32f12445-ace0-46ed-9a08-3b76faa5d61e.png" alt="Oficina moderna con escritorio ejecutivo, estanterías y silla ergonómica en cuero rojo" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-300" onerror="this.style.display='none'">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 group-hover:bg-opacity-20 transition-all duration-300"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <h3 class="text-xl font-semibold text-white">Oficina</h3>
+                            <p class="text-red-200">12 productos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="mb-12">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4 md:mb-0">Todos los Productos</h2>
+                    <div class="flex flex-wrap gap-4">
+                        <select class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500">
+                            <option>Ordenar por: Popularidad</option>
+                            <option>Precio: Menor a Mayor</option>
+                            <option>Precio: Mayor a Menor</option>
+                            <option>Novedades</option>
+                        </select>
+                        <div class="flex gap-2">
+                            <button class="category-filter active px-4 py-2 rounded-lg border border-gray-300">Todos</button>
+                            <button class="category-filter px-4 py-2 rounded-lg border border-gray-300 hover:bg-red-50">Ofertas</button>
+                            <button class="category-filter px-4 py-2 rounded-lg border border-gray-300 hover:bg-red-50">Nuevo</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                    <!-- Product 1 -->
+                    <div class="product-card bg-white rounded-xl p-6">
+                        <div class="mb-4 relative">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5791d2ea-01ab-4c94-9b56-0fdd3c50fc28.png" alt="Sofá Chesterfield en terciopelo rojo con detalles clásicos y patas de madera oscura" class="w-full h-64 object-cover rounded-lg" onerror="this.style.display='none'">
+                            <span class="absolute top-2 left-2 bg-red-600 text-white px-3 py-1 rounded-full text-sm">Nuevo</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Sofá Chesterfield Rojo</h3>
+                        <p class="text-gray-600 mb-4">Diseño clásico con terciopelo de lujo</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-red-600">€1,299</span>
+                            <button class="red-accent text-white px-6 py-2 rounded-lg red-hover transition-all">
+                                <i class="fas fa-cart-plus mr-2"></i>Comprar
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product 2 -->
+                    <div class="product-card bg-white rounded-xl p-6">
+                        <div class="mb-4 relative">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/28920356-d351-46fc-8c09-74ceffbeb22c.png" alt="Mesa de centro moderna en mármol blanco con base metálica en oro rosa" class="w-full h-64 object-cover rounded-lg" onerror="this.style.display='none'">
+                            <span class="absolute top-2 left-2 bg-green-600 text-white px-3 py-1 rounded-full text-sm">-15%</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Mesa Centro Mármol</h3>
+                        <p class="text-gray-600 mb-4">Mármol natural con base metálica</p>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <span class="text-2xl font-bold text-red-600">€599</span>
+                                <span class="text-gray-400 line-through ml-2">€699</span>
+                            </div>
+                            <button class="red-accent text-white px-6 py-2 rounded-lg red-hover transition-all">
+                                <i class="fas fa-cart-plus mr-2"></i>Comprar
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product 3 -->
+                    <div class="product-card bg-white rounded-xl p-6">
+                        <div class="mb-4">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/13440d13-2a56-435d-a6c5-ef6e5b85cdc7.png" alt="Armario guardarropa de 3 puertas con espejo corredero y sistema organizador interior" class="w-full h-64 object-cover rounded-lg" onerror="this.style.display='none'">
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Armario 3 Puertas</h3>
+                        <p class="text-gray-600 mb-4">Amplio almacenamiento con espejo</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-red-600">€899</span>
+                            <button class="red-accent text-white px-6 py-2 rounded-lg red-hover transition-all">
+                                <i class="fas fa-cart-plus mr-2"></i>Comprar
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product 4 -->
+                    <div class="product-card bg-white rounded-xl p-6">
+                        <div class="mb-4">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/32f12445-ace0-46ed-9a08-3b76faa5d61e.png" alt="Silla de comedor estilo Eames con estructura de madera y asiento tapizado en rojo" class="w-full h-64 object-cover rounded-lg" onerror="this.style.display='none'">
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Silla Eames Roja</h3>
+                        <p class="text-gray-600 mb-4">Diseño icónico mid-century modern</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-red-600">€189</span>
+                            <button class="red-accent text-white px-6 py-2 rounded-lg red-hover transition-all">
+                                <i class="fas fa-cart-plus mr-2"></i>Comprar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="flex justify-center">
+                <nav class="flex space-x-2">
+                    <button class="w-10 h-10 flex items-center justify-center border border-gray-300 rounded-lg hover:bg-red-50">1</button>
+                    <button class="w-10 h-10 flex items-center justify-center border border-gray-300 rounded-lg hover:bg-red-50">2</button>
+                    <button class="w-10 h-10 flex items-center justify-center border border-gray-300 rounded-lg hover:bg-red-50">3</button>
+                    <button class="w-10 h-10 flex items-center justify-center border border-gray-300 rounded-lg hover:bg-red-50">→</button>
+                </nav>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-16 bg-red-600">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-white mb-4">¿No encuentras lo que buscas?</h2>
+            <p class="text-red-100 mb-8">Déjanos ayudarte a encontrar el mueble perfecto para tu hogar</p>
+            <button class="bg-white text-red-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                Contactar Asesor
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold text-red-500 mb-4">MOBLACASA</h3>
+                    <p class="text-gray-400">Creando hogares con estilo desde 1998</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Enlaces Rápidos</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-red-400">Inicio</a></li>
+                        <li><a href="categorias.html" class="text-red-400">Productos</a></li>
+                        <li><a href="nos
